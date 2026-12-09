@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>רשת מתכונים: אב טיפוס למחשב</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+</style>
+</helmet>
+<div dir="rtl" style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: #FAFAFA; font-family: Rubik, Heebo, Arial, sans-serif; color: #1F2328; display: flex">
+
+<aside style="flex: 0 0 248px; background: #FFFFFF; border-left: 1px solid #ECECEC; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
+<div style="font-size: 24px; font-weight: 700; color: #C2410C; padding: 0 14px 22px">[שם המותג]</div>
+<button onClick="{{ goHome }}" style="{{ dHome }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>בית</button>
+<button onClick="{{ goSearch }}" style="{{ dSearch }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>חיפוש</button>
+<button onClick="{{ goSaved }}" style="{{ dSaved }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>שמורים</button>
+<button onClick="{{ goMine }}" style="{{ dMine }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>התוכן שלי</button>
+<button onClick="{{ noop }}" style="width: 100%; border: 0; border-radius: 12px; display: flex; align-items: center; gap: 14px; padding: 12px 14px; min-height: 48px; font-size: 16px; text-align: right; background: none; color: #1F2328"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg>התראות</button>
+<button onClick="{{ goUpload }}" style="margin-top: 18px; min-height: 50px; border: 0; border-radius: 14px; background: #C2410C; color: #FFFFFF; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>מתכון חדש</button>
+<span style="flex: 1"></span>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px">
+<span style="width: 40px; height: 40px; border-radius: 20px; background: #1F2328; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">א</span>
+<span style="font-size: 14px">הפרופיל שלי</span>
+</div>
+</aside>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 32px; background: #FFFFFF; border-bottom: 1px solid #ECECEC">
+<sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ goHome }}" style="border: 1px solid #DDDDDD; background: #FFFFFF; border-radius: 10px; min-height: 44px; padding: 0 14px; font-size: 14px; display: flex; align-items: center; gap: 6px; color: #1F2328"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2328" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>חזרה לפיד</button>
+</sc-if>
+<label for="dq" style="position: absolute; width: 1px; height: 1px; overflow: hidden">חיפוש מתכונים</label>
+<div style="flex: 1; max-width: 640px; display: flex; align-items: center; gap: 8px; border: 1.5px solid #D4D4D4; border-radius: 12px; padding: 0 14px; background: #FFFFFF">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#595959" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>
+<input id="dq" value="{{ query }}" onChange="{{ onQuery }}" placeholder="חפשו בשפה חופשית, למשל: חפש לי סלט מטבוחה חריף" style="flex: 1; border: 0; outline: none; font-size: 16px; padding: 12px 0; background: transparent; text-align: right">
+</div>
+</div>
+
+<main style="flex: 1; overflow-y: auto; display: flex; gap: 32px; padding: 24px 32px; justify-content: center; align-items: flex-start">
+<div style="flex: 0 1 680px; min-width: 0">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 18px; overflow-x: auto; padding: 4px 0 16px">
+<sc-for list="{{ stories }}" as="st" hint-placeholder-count="5">
+<button onClick="{{ st.open }}" style="border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto">
+<span style="{{ st.ring }}"><span style="{{ st.dot }}">{{ st.init }}</span></span>
+<span style="font-size: 13px; color: #444">{{ st.name }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px">
+<sc-for list="{{ chips }}" as="ch" hint-placeholder-count="5">
+<button onClick="{{ ch.pick }}" aria-pressed="{{ ch.on }}" style="{{ ch.style }}">{{ ch.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 28px; border-bottom: 1px solid #E5E5E5; margin-bottom: 8px">
+<button onClick="{{ feedForYou }}" style="{{ forYouStyle }}">בשבילך</button>
+<button onClick="{{ feedFollowing }}" style="{{ followingStyle }}">נעקבים</button>
+</div>
+<sc-if value="{{ feedEmpty }}" hint-placeholder-val="{{ false }}">
+<p style="padding: 40px 24px; text-align: center; color: #555; font-size: 16px; margin: 0">אין עדיין מתכונים כאן. עקבו אחרי יוצרים או נסו קטגוריה אחרת.</p>
+</sc-if>
+<sc-for list="{{ feed }}" as="r" hint-placeholder-count="2">
+<article style="background: #FFFFFF; border: 1px solid #ECECEC; border-radius: 18px; padding: 18px; margin-top: 16px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px">
+<span style="{{ r.avatar }}">{{ r.init }}</span>
+<div style="flex: 1"><div style="font-size: 15px; font-weight: 500">{{ r.creator }}</div><div style="font-size: 12px; color: #595959">{{ r.ago }}</div></div>
+<button onClick="{{ r.follow }}" style="{{ r.followStyle }}">{{ r.followLabel }}</button>
+</div>
+<button onClick="{{ r.open }}" aria-label="לפתוח את המתכון" style="{{ r.media }}">
+<sc-if value="{{ r.video }}" hint-placeholder-val="{{ true }}">
+<span style="width: 64px; height: 64px; border-radius: 32px; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+</sc-if>
+<span style="position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.55); color: #FFFFFF; font-size: 13px; padding: 4px 10px; border-radius: 6px">{{ r.mediaLabel }}</span>
+</button>
+<div style="display: flex; gap: 16px; margin-top: 14px">
+<div style="flex: 1; min-width: 0">
+<button onClick="{{ r.open }}" style="border: 0; background: none; padding: 0; text-align: right; font-size: 19px; font-weight: 700; color: #1F2328">{{ r.title }}</button>
+<p style="margin: 4px 0 10px; font-size: 15px; color: #444; line-height: 1.5">{{ r.desc }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<span style="{{ r.kStyle }}">{{ r.kashrut }}</span>
+<span style="font-size: 12px; color: #444; background: #F3F4F6; padding: 3px 8px; border-radius: 10px">{{ r.time }}</span>
+<span style="font-size: 12px; color: #444; background: #F3F4F6; padding: 3px 8px; border-radius: 10px">{{ r.difficulty }}</span>
+<span style="font-size: 12px; color: #595959">· {{ r.cookedLabel }}</span>
+</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 2px">
+<button onClick="{{ r.like }}" aria-label="לייק" style="border: 0; background: none; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; font-size: 14px; color: #1F2328"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{ r.heartFill }}" stroke="{{ r.heartStroke }}" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>{{ r.likes }}</button>
+<button onClick="{{ r.open }}" aria-label="תגובות" style="border: 0; background: none; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; font-size: 14px; color: #1F2328"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2328" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>{{ r.commentCount }}</button>
+<button onClick="{{ r.share }}" aria-label="שיתוף" style="border: 0; background: none; min-height: 44px; min-width: 44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button>
+<button onClick="{{ r.save }}" aria-label="שמירה" style="border: 0; background: none; min-height: 44px; min-width: 44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{ r.saveFill }}" stroke="#1F2328" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+</div>
+</div>
+</article>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0 0 6px; font-size: 24px">חיפוש מתכונים</h1>
+<sc-if value="{{ noQuery }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0 0 12px; font-size: 15px; color: #555">כתבו בשורת החיפוש למעלה מה בא לכם לבשל, או נסו:</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ suggestions }}" as="sg" hint-placeholder-count="3">
+<button onClick="{{ sg.pick }}" style="border: 1px solid #DDDDDD; background: #FFFFFF; border-radius: 18px; padding: 8px 16px; font-size: 15px; color: #1F2328; min-height: 42px">{{ sg.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ hasDetected }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0">
+<span style="font-size: 14px; color: #555">הבנו שאתם מחפשים:</span>
+<sc-for list="{{ detected }}" as="d" hint-placeholder-count="2">
+<span style="background: #FFF1EA; color: #9A3412; border-radius: 14px; padding: 5px 12px; font-size: 14px; font-weight: 500">{{ d.label }}</span>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 14px; color: #555; margin: 12px 0">{{ resultsLabel }}</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
+<button onClick="{{ r.open }}" style="border: 1px solid #ECECEC; background: #FFFFFF; border-radius: 14px; padding: 0; text-align: right; overflow: hidden">
+<div style="{{ r.tile }}"></div>
+<div style="padding: 10px 12px 12px">
+<div style="font-size: 15px; font-weight: 500; color: #1F2328">{{ r.title }}</div>
+<div style="font-size: 12px; color: #595959; margin-top: 4px">{{ r.creator }} · {{ r.kashrut }} · {{ r.time }}</div>
+</div>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRecipe }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #ECECEC; border-radius: 18px; overflow: hidden">
+<div style="{{ cur.hero }}">
+<sc-if value="{{ cur.video }}" hint-placeholder-val="{{ true }}">
+<span style="width: 68px; height: 68px; border-radius: 34px; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+</sc-if>
+</div>
+<div style="padding: 22px 24px">
+<h1 style="margin: 0 0 6px; font-size: 30px">{{ cur.title }}</h1>
+<p style="margin: 0 0 14px; font-size: 16px; color: #444; line-height: 1.55">{{ cur.desc }}</p>
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px">
+<span style="{{ cur.avatar }}">{{ cur.init }}</span>
+<span style="flex: 1; font-size: 16px; font-weight: 500">{{ cur.creator }}</span>
+<button onClick="{{ cur.follow }}" style="{{ cur.followStyle }}">{{ cur.followLabel }}</button>
+<button onClick="{{ cur.share }}" style="border: 1px solid #CCCCCC; background: #FFFFFF; border-radius: 16px; padding: 6px 14px; font-size: 13px; min-height: 36px; color: #1F2328">שיתוף</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px">
+<div style="background: #F7F7F8; border-radius: 10px; padding: 12px; text-align: center"><div style="font-size: 12px; color: #595959">זמן</div><div style="font-size: 15px; font-weight: 500">{{ cur.time }}</div></div>
+<div style="background: #F7F7F8; border-radius: 10px; padding: 12px; text-align: center"><div style="font-size: 12px; color: #595959">קושי</div><div style="font-size: 15px; font-weight: 500">{{ cur.difficulty }}</div></div>
+<div style="background: #F7F7F8; border-radius: 10px; padding: 12px; text-align: center"><div style="font-size: 12px; color: #595959">כשרות</div><div style="font-size: 15px; font-weight: 500">{{ cur.kashrut }}</div></div>
+</div>
+<h2 style="margin: 0 0 12px; font-size: 20px">אופן ההכנה</h2>
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+<div style="display: flex; gap: 14px; margin-bottom: 14px">
+<span style="flex: 0 0 32px; height: 32px; border-radius: 16px; background: #FFF1EA; color: #9A3412; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">{{ s.n }}</span>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.6">{{ s.text }}</p>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; justify-content: space-between; margin: 28px 0 12px">
+<h2 style="margin: 0; font-size: 20px">הכינו את זה ({{ cur.cookedCount }})</h2>
+<button onClick="{{ cookedIt }}" style="border: 1px solid #C2410C; color: #C2410C; background: #FFFFFF; border-radius: 18px; padding: 8px 16px; font-size: 14px; min-height: 40px">הכנתי את זה</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ cooked }}" as="k" hint-placeholder-count="3">
+<div><div style="{{ k.photo }}"></div><div style="font-size: 14px; font-weight: 500; margin-top: 6px">{{ k.name }} · {{ k.stars }}</div><div style="font-size: 13px; color: #555; line-height: 1.4">{{ k.note }}</div></div>
+</sc-for>
+</div>
+<h2 style="margin: 28px 0 12px; font-size: 20px">תגובות</h2>
+<sc-for list="{{ comments }}" as="c" hint-placeholder-count="2">
+<div style="display: flex; gap: 10px; margin-bottom: 14px">
+<span style="flex: 0 0 34px; height: 34px; border-radius: 17px; background: #E5E7EB; font-size: 14px; display: flex; align-items: center; justify-content: center">{{ c.init }}</span>
+<div><div style="font-size: 14px; font-weight: 500">{{ c.name }}</div><div style="font-size: 15px; line-height: 1.5">{{ c.text }}</div></div>
+</div>
+</sc-for>
+<div style="display: flex; gap: 8px; margin-top: 6px">
+<label for="dcm" style="position: absolute; width: 1px; height: 1px; overflow: hidden">תגובה חדשה</label>
+<input id="dcm" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="כתבו תגובה..." style="flex: 1; border: 1px solid #DDDDDD; border-radius: 22px; padding: 11px 16px; font-size: 15px; text-align: right">
+<button onClick="{{ sendComment }}" style="border: 0; background: #1F2328; color: #FFFFFF; border-radius: 22px; padding: 0 20px; font-size: 15px; min-height: 44px">שליחה</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0 0 4px; font-size: 26px">המתכונים ששמרתי</h1>
+<p style="margin: 0 0 8px; font-size: 14px; color: #555">{{ savedCount }} מתכונים, מסודרים לפי קטגוריה</p>
+<sc-if value="{{ savedEmpty }}" hint-placeholder-val="{{ false }}">
+<p style="font-size: 16px; color: #555">עוד לא שמרתם מתכונים. לחצו על סימן השמירה בכל מתכון.</p>
+</sc-if>
+<sc-for list="{{ savedGroups }}" as="sgp" hint-placeholder-count="2">
+<h2 style="margin: 22px 0 10px; font-size: 18px">{{ sgp.label }} <span style="color: #595959; font-weight: 400">({{ sgp.count }})</span></h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ sgp.items }}" as="r" hint-placeholder-count="2">
+<button onClick="{{ r.open }}" style="border: 1px solid #ECECEC; background: #FFFFFF; border-radius: 14px; padding: 0; text-align: right; overflow: hidden">
+<div style="{{ r.tile }}"></div>
+<div style="padding: 10px 12px 12px"><div style="font-size: 15px; font-weight: 500; color: #1F2328">{{ r.title }}</div><div style="font-size: 12px; color: #595959">{{ r.creator }}</div></div>
+</button>
+</sc-for>
+</div>
+</sc-for>
+<h2 style="margin: 28px 0 10px; font-size: 18px">אוספים שלי</h2>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<span style="border: 1px dashed #BBBBBB; border-radius: 12px; padding: 12px 16px; font-size: 15px; background: #FFFFFF">לשבת הזאת · 2</span>
+<span style="border: 1px dashed #BBBBBB; border-radius: 12px; padding: 12px 16px; font-size: 15px; background: #FFFFFF">של סבתא · 1</span>
+<span style="border: 1px dashed #BBBBBB; border-radius: 12px; padding: 12px 16px; font-size: 15px; color: #C2410C; background: #FFFFFF">+ אוסף חדש</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMine }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 18px; margin-bottom: 18px">
+<span style="width: 88px; height: 88px; border-radius: 44px; background: #1F2328; color: #FFFFFF; font-size: 34px; display: flex; align-items: center; justify-content: center">א</span>
+<div><h1 style="margin: 0; font-size: 26px">הפרופיל שלי</h1><div style="font-size: 14px; color: #555; margin-top: 6px">3 פוסטים · 128 עוקבים · 64 נעקבים</div></div>
+</div>
+<div style="display: flex; gap: 8px; margin-bottom: 14px">
+<sc-for list="{{ mineTabs }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #ECECEC; border-radius: 16px; padding: 4px 18px">
+<sc-for list="{{ mineItems }}" as="m" hint-placeholder-count="3">
+<div style="display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #F0F0F0">
+<span style="{{ m.thumb }}"></span>
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 500">{{ m.title }}</div><div style="font-size: 13px; color: #595959; margin-top: 3px">{{ m.meta }}</div></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isUpload }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #ECECEC; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 26px">מתכון חדש</h1>
+<div style="height: 200px; border: 1.5px dashed #BBBBBB; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #555; font-size: 15px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#595959" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 9v6M9 12h6"/></svg>
+גררו לכאן תמונות או סרטון, או לחצו לבחירה
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">שם המתכון
+<input placeholder="למשל: סלט מטבוחה של אמא" style="border: 1px solid #DDDDDD; border-radius: 10px; padding: 12px; font-size: 16px; text-align: right"></label>
+<div style="font-size: 15px">כשרות</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ kPills }}" as="kp" hint-placeholder-count="3">
+<button onClick="{{ kp.pick }}" aria-pressed="{{ kp.on }}" style="{{ kp.style }}">{{ kp.label }}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">מצרכים (שורה לכל מצרך)
+<textarea rows="6" placeholder="6 עגבניות בשלות&#10;2 פלפלים אדומים" style="border: 1px solid #DDDDDD; border-radius: 10px; padding: 12px; font-size: 15px; text-align: right; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">שלבי הכנה
+<textarea rows="6" placeholder="1. קולים את הפלפלים..." style="border: 1px solid #DDDDDD; border-radius: 10px; padding: 12px; font-size: 15px; text-align: right; resize: vertical"></textarea></label>
+</div>
+<button onClick="{{ publish }}" style="align-self: flex-start; min-height: 48px; padding: 0 32px; border: 0; border-radius: 12px; background: #C2410C; color: #FFFFFF; font-size: 16px; font-weight: 500">פרסום</button>
+</div>
+</sc-if>
+
+</div>
+
+<div style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{ isRecipe }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #ECECEC; border-radius: 18px; padding: 20px">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px">
+<h2 style="margin: 0; font-size: 19px">מצרכים</h2>
+<div style="display: flex; align-items: center; gap: 6px">
+<button onClick="{{ lessServings }}" aria-label="פחות מנות" style="width: 36px; height: 36px; border-radius: 18px; border: 1px solid #CCCCCC; background: #FFFFFF; font-size: 18px; color: #1F2328">−</button>
+<span style="font-size: 14px; min-width: 60px; text-align: center">{{ servings }} מנות</span>
+<button onClick="{{ moreServings }}" aria-label="יותר מנות" style="width: 36px; height: 36px; border-radius: 18px; border: 1px solid #CCCCCC; background: #FFFFFF; font-size: 18px; color: #1F2328">+</button>
+</div>
+</div>
+<sc-for list="{{ ings }}" as="g" hint-placeholder-count="5">
+<button onClick="{{ g.toggle }}" aria-pressed="{{ g.on }}" style="width: 100%; border: 0; border-bottom: 1px solid #F0F0F0; background: none; padding: 10px 0; display: flex; align-items: center; gap: 10px; text-align: right; font-size: 15px; color: #1F2328">
+<span style="{{ g.box }}"></span>
+<span style="{{ g.text }}"><b style="font-weight: 500">{{ g.qty }}</b> {{ g.name }}</span>
+</button>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px">
+<button onClick="{{ startCook }}" style="min-height: 48px; border-radius: 12px; border: 0; background: #C2410C; color: #FFFFFF; font-size: 16px; font-weight: 500">מצב בישול</button>
+<button onClick="{{ cur.save }}" style="{{ cur.saveStyle }}">{{ cur.saveLabel }}</button>
+</div>
+</div>
+</sc-if>
+<div style="background: #FFFFFF; border: 1px solid #ECECEC; border-radius: 18px; padding: 18px 20px">
+<h2 style="margin: 0 0 10px; font-size: 17px">יוצרים מומלצים</h2>
+<sc-for list="{{ creators }}" as="cr" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 0">
+<span style="{{ cr.avatar }}">{{ cr.init }}</span>
+<div style="flex: 1"><div style="font-size: 15px; font-weight: 500">{{ cr.name }}</div><div style="font-size: 12px; color: #595959">{{ cr.count }}</div></div>
+<button onClick="{{ cr.follow }}" style="{{ cr.followStyle }}">{{ cr.followLabel }}</button>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #595959; padding: 0 6px">אב טיפוס עם תוכן דמו. היוצרים והמתכונים בדויים.</div>
+</div>
+</main>
+</div>
+
+<sc-if value="{{ storyOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(17,17,17,0.82); display: flex; align-items: center; justify-content: center">
+<div style="width: 420px; height: 760px; position: relative; border-radius: 20px; overflow: hidden">
+<div style="{{ story.bg }}">
+<div style="display: flex; gap: 4px; padding: 12px">
+<sc-for list="{{ story.bars }}" as="b" hint-placeholder-count="3"><span style="{{ b.style }}"></span></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #FFFFFF">
+<span style="width: 36px; height: 36px; border-radius: 18px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-weight: 700">{{ story.init }}</span>
+<span style="flex: 1; font-weight: 500">{{ story.name }}</span>
+<button onClick="{{ closeStory }}" aria-label="סגירה" style="border: 0; background: none; min-width: 44px; min-height: 44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<button onClick="{{ nextStory }}" style="flex: 1; border: 0; background: none; color: #FFFFFF; font-size: 28px; font-weight: 700; padding: 24px; line-height: 1.35">{{ story.text }}</button>
+<button onClick="{{ story.open }}" style="margin: 0 28px 36px; min-height: 50px; border: 0; border-radius: 25px; background: #FFFFFF; color: #1F2328; font-size: 16px; font-weight: 500">למתכון המלא</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ cookOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #1F2328; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: 40px 48px">
+<div style="width: 100%; max-width: 900px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 16px; color: #D1D5DB">{{ cur.title }} · {{ cookLabel }}</span>
+<button onClick="{{ closeCook }}" style="border: 1px solid #6B7280; background: none; color: #FFFFFF; border-radius: 10px; min-height: 44px; padding: 0 16px; font-size: 15px">יציאה ממצב בישול</button>
+</div>
+<p style="flex: 1; width: 100%; max-width: 900px; display: flex; align-items: center; font-size: 40px; line-height: 1.45; margin: 0">{{ cookText }}</p>
+<div style="width: 100%; max-width: 900px; display: flex; gap: 12px">
+<button onClick="{{ cookPrev }}" style="flex: 1; min-height: 64px; border-radius: 16px; border: 1px solid #6B7280; background: none; color: #FFFFFF; font-size: 19px">הקודם</button>
+<button onClick="{{ cookNext }}" style="flex: 2; min-height: 64px; border-radius: 16px; border: 0; background: #EA580C; color: #FFFFFF; font-size: 19px; font-weight: 500">{{ cookNextLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); background: #1F2328; color: #FFFFFF; border-radius: 12px; padding: 12px 20px; font-size: 15px">{{ toast }}</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'home', rid: 'r1', servings: 6, checked: {}, saved: { r1: true, r3: true, r4: true }, liked: {}, follow: { dana: true, rachel: true }, chip: 'all', feedMode: 'foryou', query: '', mineTab: 'posts', story: -1, storyIdx: 0, cook: false, cookStep: 0, draft: '', extraComments: {}, toast: '', kPick: 'פרווה' };
+  }
+  data() {
+    const C = {
+      dana: { name: 'דנה בישולים', init: 'ד', color: '#C2410C' },
+      yossi: { name: 'יוסי והמחבת', init: 'י', color: '#1D4ED8' },
+      rachel: { name: 'סבתא רחל', init: 'ר', color: '#7C3AED' },
+      michal: { name: 'מיכל אופה', init: 'מ', color: '#BE185D' },
+      amit: { name: 'עמית צמחוני', init: 'ע', color: '#15803D' }
+    };
+    const R = [
+      { id: 'r1', c: 'dana', title: 'סלט מטבוחה חריף', desc: 'מטבוחה מרוקאית שמתבשלת לאט, עם פלפלים קלויים והרבה שום.', k: 'פרווה', dish: 'סלט', time: '90 דקות', diff: 'קל', base: 6, video: true, len: '1:20', likes: 342, cooked: 58, color: '#B91C1C', ago: 'לפני שעתיים', tags: ['חריף', 'מטבוחה', 'שבת'],
+        ings: [[6, '', 'עגבניות בשלות'], [2, '', 'פלפלים אדומים קלויים'], [2, '', 'פלפלים חריפים'], [6, 'שיני', 'שום'], [0.33, 'כוס', 'שמן זית'], [1, 'כפית', 'פפריקה מתוקה'], [1, 'כפית', 'מלח']],
+        steps: ['קולפים את העגבניות וחותכים לקוביות.', 'מטגנים את השום בשמן זית דקה, מוסיפים עגבניות ופלפלים קצוצים.', 'מבשלים על אש נמוכה כשעה וחצי, ומערבבים מדי פעם עד שהנוזלים מתאדים.', 'מתבלים בפפריקה ומלח ומצננים.'] },
+      { id: 'r2', c: 'yossi', title: 'שקשוקה עם פטה', desc: 'שקשוקה של בוקר שבת במחבת אחת, עם פטה מפוררת מעל.', k: 'חלבי', dish: 'עיקרית', time: '25 דקות', diff: 'קל', base: 3, video: true, len: '0:45', likes: 518, cooked: 121, color: '#C2410C', ago: 'לפני 4 שעות', tags: ['ארוחה מהירה', 'בוקר'],
+        ings: [[5, '', 'עגבניות'], [1, '', 'פלפל אדום'], [4, '', 'ביצים'], [100, 'גרם', 'גבינת פטה'], [2, 'שיני', 'שום'], [1, 'כפית', 'כמון']],
+        steps: ['מטגנים פלפל ושום עד שמתרככים.', 'מוסיפים עגבניות קצוצות וכמון ומבשלים 10 דקות.', 'יוצרים גומות, שוברים לתוכן ביצים ומכסים עד שהחלבון מתייצב.', 'מפוררים פטה מעל ומגישים עם לחם.'] },
+      { id: 'r3', c: 'rachel', title: 'חמין לשבת', desc: 'החמין של סבתא: בשר, תפוחי אדמה, חיטה וביצים חומות, כל הלילה על הפלטה.', k: 'בשרי', dish: 'עיקרית', time: 'לילה שלם', diff: 'בינוני', base: 8, video: false, len: '5 תמונות', likes: 276, cooked: 34, color: '#78350F', ago: 'אתמול', tags: ['שבת', 'חמין'],
+        ings: [[1, 'ק"ג', 'בשר צלי'], [8, '', 'תפוחי אדמה'], [1, 'כוס', 'גרגרי חיטה'], [8, '', 'ביצים'], [1, '', 'בצל'], [2, 'כפות', 'פפריקה']],
+        steps: ['מטגנים בצל ומשחימים את הבשר בסיר גדול.', 'מסדרים תפוחי אדמה, חיטה וביצים סביב הבשר ומתבלים.', 'מכסים במים, מביאים לרתיחה ומעבירים לפלטה עד הצהריים.'] },
+      { id: 'r4', c: 'michal', title: 'עוגת שוקולד פרווה', desc: 'עוגה לחה בלי חלב, מתאימה אחרי ארוחה בשרית.', k: 'פרווה', dish: 'קינוח', time: '60 דקות', diff: 'קל', base: 12, video: true, len: '1:05', likes: 689, cooked: 203, color: '#422006', ago: 'לפני 3 ימים', tags: ['שבת', 'שוקולד'],
+        ings: [[2, 'כוסות', 'קמח'], [1.5, 'כוסות', 'סוכר'], [0.75, 'כוס', 'קקאו'], [1, 'כוס', 'שמן'], [1, 'כוס', 'מים חמים'], [3, '', 'ביצים']],
+        steps: ['מערבבים את החומרים היבשים בקערה.', 'מוסיפים שמן, ביצים ומים חמים ומערבבים לבלילה חלקה.', 'אופים בתבנית משומנת בחום 180 מעלות כ-40 דקות.'] },
+      { id: 'r5', c: 'dana', title: 'סלט יווני עם פטה', desc: 'סלט קיצי וצבעוני ב-15 דקות.', k: 'חלבי', dish: 'סלט', time: '15 דקות', diff: 'קל', base: 4, video: false, len: '3 תמונות', likes: 198, cooked: 47, color: '#15803D', ago: 'לפני 5 ימים', tags: ['ארוחה מהירה'],
+        ings: [[3, '', 'עגבניות'], [2, '', 'מלפפונים'], [0.5, '', 'בצל סגול'], [150, 'גרם', 'פטה'], [12, '', 'זיתי קלמטה'], [2, 'כפות', 'שמן זית']],
+        steps: ['חותכים את הירקות לקוביות גדולות.', 'מוסיפים זיתים ופטה בקוביות.', 'מתבלים בשמן זית, אורגנו ומלח.'] },
+      { id: 'r6', c: 'michal', title: 'מלבי עם סירופ ורדים', desc: 'קינוח קריר ופשוט שמכינים יום לפני.', k: 'חלבי', dish: 'קינוח', time: '20 דקות + קירור', diff: 'קל', base: 6, video: false, len: '4 תמונות', likes: 233, cooked: 61, color: '#DB2777', ago: 'לפני שבוע', tags: ['שבת'],
+        ings: [[1, 'ליטר', 'חלב'], [0.5, 'כוס', 'קורנפלור'], [0.5, 'כוס', 'סוכר'], [1, 'כף', 'מי ורדים']],
+        steps: ['ממיסים קורנפלור בכוס חלב קר.', 'מחממים את שאר החלב עם הסוכר, מוסיפים את התערובת ומערבבים עד שמסמיך.', 'יוצקים לכוסות, מקררים ומגישים עם סירופ ובוטנים.'] },
+      { id: 'r7', c: 'yossi', title: 'עוף בתנור עם תפוחי אדמה', desc: 'תבנית אחת לכל המשפחה, פריך מבחוץ ועסיסי מבפנים.', k: 'בשרי', dish: 'עיקרית', time: '90 דקות', diff: 'קל', base: 5, video: true, len: '1:30', likes: 401, cooked: 88, color: '#A16207', ago: 'לפני שבוע', tags: ['שבת'],
+        ings: [[1, '', 'עוף שלם מחולק'], [6, '', 'תפוחי אדמה'], [4, 'שיני', 'שום'], [3, 'כפות', 'שמן זית'], [1, 'כף', 'פפריקה']],
+        steps: ['משרים את העוף בשמן, שום ופפריקה.', 'מסדרים בתבנית עם תפוחי אדמה חצויים.', 'אופים בחום 200 מעלות כשעה וחצי, עד שהעור זהוב.'] },
+      { id: 'r8', c: 'amit', title: 'טבולה עם הרבה פטרוזיליה', desc: 'סלט טבעוני ורענן, הרבה ירוק ומעט בורגול.', k: 'פרווה', dish: 'סלט', time: '20 דקות', diff: 'קל', base: 4, video: false, len: '2 תמונות', likes: 154, cooked: 29, color: '#166534', ago: 'לפני שבועיים', tags: ['טבעוני', 'ארוחה מהירה'],
+        ings: [[2, 'צרורות', 'פטרוזיליה'], [0.25, 'כוס', 'בורגול דק'], [2, '', 'עגבניות'], [1, '', 'לימון'], [3, 'כפות', 'שמן זית']],
+        steps: ['משרים את הבורגול במים רותחים 10 דקות.', 'קוצצים דק את הפטרוזיליה והעגבניות.', 'מערבבים הכול עם לימון, שמן זית ומלח.'] }
+    ];
+    return { C, R };
+  }
+  fmt(q) {
+    if (q == null) return '';
+    const v = Math.round(q * 100) / 100, w = Math.floor(v), f = v - w;
+    const map = [[0.25, '¼'], [0.33, '⅓'], [0.5, '½'], [0.67, '⅔'], [0.75, '¾']];
+    if (f < 0.05) return String(w);
+    for (const [x, s] of map) if (Math.abs(f - x) < 0.06) return (w ? w + ' ' : '') + s;
+    return String(Math.round(v * 10) / 10);
+  }
+  kStyle(k) {
+    const m = { 'חלבי': ['#E0EAFF', '#1E40AF'], 'בשרי': ['#FDE2E2', '#991B1B'], 'פרווה': ['#DCFCE7', '#166534'] }[k];
+    return 'font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 10px; background: ' + m[0] + '; color: ' + m[1];
+  }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const { C, R } = this.data();
+    const byId = {}; R.forEach((r) => { byId[r.id] = r; });
+    const toast = (t) => { set({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); };
+    const open = (id) => () => set({ screen: 'recipe', rid: id, servings: byId[id].base, checked: {}, cook: false, story: -1 });
+    const avatar = (c, size) => 'flex: 0 0 ' + size + 'px; width: ' + size + 'px; height: ' + size + 'px; border-radius: ' + size / 2 + 'px; background: ' + C[c].color + '; color: #FFFFFF; font-weight: 700; font-size: ' + Math.round(size * 0.42) + 'px; display: flex; align-items: center; justify-content: center';
+    const followBtn = (c) => s.follow[c]
+      ? 'border: 1px solid #CCCCCC; background: #FFFFFF; color: #1F2328; border-radius: 16px; padding: 6px 14px; font-size: 13px; min-height: 36px'
+      : 'border: 0; background: #1F2328; color: #FFFFFF; border-radius: 16px; padding: 6px 14px; font-size: 13px; min-height: 36px';
+    const toggleFollow = (c) => () => set({ follow: { ...s.follow, [c]: !s.follow[c] } });
+    const toggleSave = (id) => () => { const n = { ...s.saved, [id]: !s.saved[id] }; set({ saved: n }); toast(n[id] ? 'נשמר בשמורים, בקטגוריה ' + this.dishLabel(byId[id].dish) : 'הוסר מהשמורים'); };
+    const card = (r) => ({
+      ...r, creator: C[r.c].name, init: C[r.c].init, avatar: avatar(r.c, 40), kashrut: r.k, difficulty: r.diff,
+      follow: toggleFollow(r.c), followStyle: followBtn(r.c), followLabel: s.follow[r.c] ? 'נעקב' : 'עקוב',
+      open: open(r.id), save: toggleSave(r.id), saveFill: s.saved[r.id] ? '#1F2328' : 'none',
+      like: () => set({ liked: { ...s.liked, [r.id]: !s.liked[r.id] } }),
+      likes: r.likes + (s.liked[r.id] ? 1 : 0), heartFill: s.liked[r.id] ? '#DC2626' : 'none', heartStroke: s.liked[r.id] ? '#DC2626' : '#1F2328',
+      commentCount: 3 + ((s.extraComments[r.id] || []).length),
+      share: () => toast('הקישור הועתק. אפשר להדביק בוואטסאפ'),
+      media: 'position: relative; width: 100%; height: 300px; border: 0; border-radius: 14px; background: ' + r.color + '; display: flex; align-items: center; justify-content: center; padding: 0',
+      mediaLabel: r.video ? 'סרטון · ' + r.len : r.len,
+      kStyle: this.kStyle(r.k), cookedLabel: 'הכינו את זה: ' + r.cooked,
+      thumb: 'flex: 0 0 64px; height: 64px; border-radius: 10px; background: ' + r.color,
+      tile: 'height: 120px; border-radius: 12px; background: ' + r.color
+    });
+
+    const chipDefs = [
+      { id: 'all', label: 'הכל' }, { id: 'dairySalad', label: 'סלטים חלביים', dish: 'סלט', k: 'חלבי' },
+      { id: 'parveDessert', label: 'קינוחים פרווה', dish: 'קינוח', k: 'פרווה' }, { id: 'hamin', label: 'חמין לשבת', tag: 'חמין' },
+      { id: 'shabbat', label: 'לשבת', tag: 'שבת' }, { id: 'quick', label: 'ארוחה מהירה', tag: 'ארוחה מהירה' }, { id: 'vegan', label: 'טבעוני', tag: 'טבעוני' }
+    ];
+    const chip = chipDefs.find((c) => c.id === s.chip);
+    let feedR = R.filter((r) => (!chip.dish || r.dish === chip.dish) && (!chip.k || r.k === chip.k) && (!chip.tag || r.tags.includes(chip.tag)));
+    if (s.feedMode === 'following') feedR = feedR.filter((r) => s.follow[r.c]);
+    const tabStyle = (on) => 'border: 0; background: none; padding: 10px 2px; font-size: 15px; min-height: 44px; ' + (on ? 'color: #1F2328; font-weight: 700; border-bottom: 2.5px solid #C2410C' : 'color: #595959; border-bottom: 2.5px solid transparent');
+    const pill = (on) => 'flex: 0 0 auto; border-radius: 18px; padding: 8px 14px; font-size: 14px; min-height: 40px; white-space: nowrap; ' + (on ? 'border: 1px solid #1F2328; background: #1F2328; color: #FFFFFF' : 'border: 1px solid #DDDDDD; background: #FFFFFF; color: #1F2328');
+
+    const storyList = ['dana', 'yossi', 'rachel', 'michal', 'amit'].map((c, i) => ({
+      c, i, name: C[c].name, init: C[c].init,
+      text: ['המטבוחה מבעבעת כבר שעה. המתכון המלא בפרופיל', 'שקשוקה ב-25 דקות לבוקר שבת', 'מכינים חמין לשבת, צעד אחר צעד', 'עוגת השוקולד יצאה מהתנור', 'טבולה ירוקה לצהריים'][i],
+      rid: ['r1', 'r2', 'r3', 'r4', 'r8'][i]
+    }));
+    const stories = storyList.map((st) => ({
+      ...st, open: () => set({ story: st.i }),
+      ring: 'width: 66px; height: 66px; border-radius: 33px; border: 2.5px solid ' + (s.follow[st.c] ? '#C2410C' : '#D1D5DB') + '; display: flex; align-items: center; justify-content: center',
+      dot: avatar(st.c, 56)
+    }));
+    const so = s.story >= 0 ? storyList[s.story] : null;
+    const story = so ? {
+      name: so.name, init: so.init, text: so.text, open: open(so.rid),
+      bg: 'position: absolute; inset: 0; background: ' + C[so.c].color + '; display: flex; flex-direction: column',
+      bars: storyList.map((x) => ({ style: 'flex: 1; height: 3px; border-radius: 2px; background: ' + (x.i <= so.i ? '#FFFFFF' : 'rgba(255,255,255,0.35)') }))
+    } : { bars: [] };
+
+    const q = (s.query || '').trim();
+    const dict = { 'סלט': ['dish', 'סלט'], 'סלטים': ['dish', 'סלט'], 'קינוח': ['dish', 'קינוח'], 'קינוחים': ['dish', 'קינוח'], 'עוגה': ['dish', 'קינוח'], 'עיקרית': ['dish', 'עיקרית'],
+      'חלבי': ['k', 'חלבי'], 'חלבית': ['k', 'חלבי'], 'חלביים': ['k', 'חלבי'], 'בשרי': ['k', 'בשרי'], 'בשרית': ['k', 'בשרי'], 'פרווה': ['k', 'פרווה'],
+      'חריף': ['tag', 'חריף'], 'חריפה': ['tag', 'חריף'], 'מטבוחה': ['tag', 'מטבוחה'], 'מטבוכה': ['tag', 'מטבוחה'], 'שבת': ['tag', 'שבת'], 'לשבת': ['tag', 'שבת'],
+      'מהיר': ['tag', 'ארוחה מהירה'], 'מהירה': ['tag', 'ארוחה מהירה'], 'שוקולד': ['tag', 'שוקולד'], 'טבעוני': ['tag', 'טבעוני'], 'חמין': ['tag', 'חמין'], 'בוקר': ['tag', 'בוקר'] };
+    const label = { dish: 'סוג מנה', k: 'כשרות', tag: 'תגית' };
+    const found = [];
+    q.split(/\s+/).forEach((w) => { const d = dict[w]; if (d && !found.some((f) => f[0] === d[0] && f[1] === d[1])) found.push(d); });
+    let resR = [];
+    if (q) {
+      resR = found.length
+        ? R.filter((r) => found.every(([t, v]) => (t === 'dish' ? r.dish === v : t === 'k' ? r.k === v : r.tags.includes(v))))
+        : R.filter((r) => r.title.includes(q) || r.desc.includes(q));
+    }
+
+    const cur = byId[s.rid];
+    const scale = s.servings / cur.base;
+    const ings = cur.ings.map(([qty, unit, name], i) => {
+      const on = !!s.checked[i];
+      return { on, name, qty: (this.fmt(qty * scale) + ' ' + unit).trim(),
+        toggle: () => set({ checked: { ...s.checked, [i]: !on } }),
+        box: 'flex: 0 0 20px; height: 20px; border-radius: 6px; border: 1.5px solid ' + (on ? '#C2410C' : '#9CA3AF') + '; background: ' + (on ? '#C2410C' : '#FFFFFF'),
+        text: on ? 'text-decoration: line-through; color: #6B7280' : '' };
+    });
+    const baseComments = [{ name: 'שירן', text: 'הכנתי לשבת והיה מושלם, תודה!' }, { name: 'אבי', text: 'כמה זמן זה מחזיק במקרר?' }, { name: 'ליאת', text: 'הוספתי עוד שום, יצא מעולה' }];
+    const comments = baseComments.concat(s.extraComments[cur.id] || []).map((c) => ({ ...c, init: c.name.slice(0, 1) }));
+    const cooked = [{ name: 'שירן', stars: '5/5', note: 'יצא בדיוק כמו בסרטון', color: '#9A3412' }, { name: 'טל', stars: '4/5', note: 'הפחתתי חריף לילדים', color: '#B45309' }, { name: 'מאיה', stars: '5/5', note: 'הכפלתי כמויות לאירוח', color: '#7C2D12' }]
+      .map((k) => ({ ...k, photo: 'height: 110px; border-radius: 10px; background: ' + k.color }));
+
+    const savedR = R.filter((r) => s.saved[r.id]);
+    const savedGroups = ['סלט', 'עיקרית', 'קינוח'].map((d) => {
+      const items = savedR.filter((r) => r.dish === d).map(card);
+      return { label: this.dishLabel(d), count: items.length, items };
+    }).filter((g) => g.count);
+
+    const mine = {
+      posts: [{ title: 'פסטה ברוטב עגבניות של בית', meta: 'מתכון · 41 לייקים · 6 תגובות', color: '#B91C1C' }, { title: 'הכנתי את זה: עוגת שוקולד פרווה', meta: 'הכנתי את זה · דירוג 5/5', color: '#422006' }, { title: 'קציצות דגים ברוטב', meta: 'טיוטה', color: '#0E7490' }],
+      stories: [{ title: 'פסטה ברגע', meta: 'פעיל · עוד 18 שעות', color: '#B91C1C' }, { title: 'הכנות לשבת', meta: 'בארכיון · סטורי מוצמד', color: '#A16207' }],
+      comments: [{ title: 'על "סלט מטבוחה חריף"', meta: 'אפשר להכין יום קודם?', color: '#E5E7EB' }, { title: 'על "חמין לשבת"', meta: 'בדיוק כמו של סבתא שלי', color: '#E5E7EB' }, { title: 'על "מלבי עם סירופ ורדים"', meta: 'מושלם לקיץ', color: '#E5E7EB' }]
+    };
+    const mineItems = mine[s.mineTab].map((m) => ({ ...m, thumb: 'flex: 0 0 56px; height: 56px; border-radius: 10px; background: ' + m.color }));
+    const navStyle = (on) => 'border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 60px; min-height: 48px; padding: 4px 0; color: ' + (on ? '#C2410C' : '#4B5563');
+    const dnav = (on) => 'width: 100%; border: 0; border-radius: 12px; display: flex; align-items: center; gap: 14px; padding: 12px 14px; min-height: 48px; font-size: 16px; text-align: right; ' + (on ? 'background: #FFF1EA; color: #9A3412; font-weight: 700' : 'background: none; color: #1F2328');
+    const go = (sc) => () => set({ screen: sc, story: -1, cook: false });
+    const titles = { home: '[שם המותג]', search: 'חיפוש', saved: 'שמורים', mine: 'התוכן שלי', upload: 'העלאה', recipe: 'מתכון' };
+
+    return {
+      noop: () => toast('אין התראות חדשות'),
+      headerTitle: titles[s.screen], showBack: s.screen === 'recipe',
+      isHome: s.screen === 'home', isSearch: s.screen === 'search', isRecipe: s.screen === 'recipe', isSaved: s.screen === 'saved', isMine: s.screen === 'mine', isUpload: s.screen === 'upload',
+      goHome: go('home'), goSearch: go('search'), goSaved: go('saved'), goMine: go('mine'), goUpload: go('upload'),
+      dHome: dnav(s.screen === 'home' || s.screen === 'recipe'), dSearch: dnav(s.screen === 'search'), dSaved: dnav(s.screen === 'saved'), dMine: dnav(s.screen === 'mine'),
+      navHome: navStyle(s.screen === 'home' || s.screen === 'recipe'), navSearch: navStyle(s.screen === 'search'), navUpload: navStyle(s.screen === 'upload'), navSaved: navStyle(s.screen === 'saved'), navMine: navStyle(s.screen === 'mine'),
+      stories, chips: chipDefs.map((c) => ({ label: c.label, on: s.chip === c.id, style: pill(s.chip === c.id), pick: () => set({ chip: c.id }) })),
+      feedForYou: () => set({ feedMode: 'foryou' }), feedFollowing: () => set({ feedMode: 'following' }),
+      forYouStyle: tabStyle(s.feedMode === 'foryou'), followingStyle: tabStyle(s.feedMode === 'following'),
+      feed: feedR.map(card), feedEmpty: feedR.length === 0,
+      query: s.query, onQuery: (e) => set({ query: e.target.value, screen: 'search', story: -1, cook: false }), noQuery: !q, hasQuery: !!q,
+      suggestions: ['חפש לי סלט מטבוחה חריף', 'קינוח פרווה לשבת', 'ארוחה מהירה חלבית', 'מטבוכה'].map((t) => ({ label: t, pick: () => set({ query: t }) })),
+      detected: found.map(([t, v]) => ({ label: label[t] + ': ' + v })), hasDetected: found.length > 0,
+      results: resR.map(card), resultsLabel: resR.length ? resR.length + ' מתכונים נמצאו' : 'לא נמצאו מתכונים. נסו מילה אחרת או הסירו מסנן',
+      cur: { ...card(cur), hero: 'height: 280px; background: ' + cur.color + '; display: flex; align-items: center; justify-content: center', avatar: avatar(cur.c, 40),
+        saveStyle: 'flex: 1; min-height: 46px; border-radius: 12px; border: 1px solid #1F2328; background: ' + (s.saved[cur.id] ? '#1F2328' : '#FFFFFF') + '; color: ' + (s.saved[cur.id] ? '#FFFFFF' : '#1F2328') + '; font-size: 15px',
+        saveLabel: s.saved[cur.id] ? 'נשמר' : 'שמירה', cookedCount: cur.cooked },
+      servings: s.servings, lessServings: () => set({ servings: Math.max(1, s.servings - 1) }), moreServings: () => set({ servings: Math.min(40, s.servings + 1) }),
+      ings, steps: cur.steps.map((t, i) => ({ n: i + 1, text: t })), cooked, comments,
+      cookedIt: () => toast('כאן נפתח טופס "הכנתי את זה": תמונה, דירוג ותיאור'),
+      draft: s.draft, onDraft: (e) => set({ draft: e.target.value }),
+      sendComment: () => { const t = s.draft.trim(); if (!t) return; set({ draft: '', extraComments: { ...s.extraComments, [cur.id]: (s.extraComments[cur.id] || []).concat([{ name: 'אני', text: t }]) } }); },
+      startCook: () => set({ cook: true, cookStep: 0 }), closeCook: () => set({ cook: false }), cookOpen: s.cook,
+      cookLabel: 'שלב ' + (s.cookStep + 1) + ' מתוך ' + cur.steps.length, cookText: cur.steps[s.cookStep] || '',
+      cookPrev: () => set({ cookStep: Math.max(0, s.cookStep - 1) }),
+      cookNext: () => (s.cookStep + 1 < cur.steps.length ? set({ cookStep: s.cookStep + 1 }) : (set({ cook: false }), toast('בתיאבון! אל תשכחו לשתף "הכנתי את זה"'))),
+      cookNextLabel: s.cookStep + 1 < cur.steps.length ? 'השלב הבא' : 'סיימתי',
+      savedGroups, savedCount: savedR.length, savedEmpty: savedR.length === 0,
+      mineTabs: [['posts', 'פוסטים'], ['stories', 'סטוריז'], ['comments', 'תגובות']].map(([id, l]) => ({ label: l, style: pill(s.mineTab === id), pick: () => set({ mineTab: id }) })),
+      mineItems,
+      kPills: ['חלבי', 'בשרי', 'פרווה'].map((k) => ({ label: k, on: s.kPick === k, style: pill(s.kPick === k), pick: () => set({ kPick: k }) })),
+      publish: () => { set({ screen: 'home' }); toast('המתכון פורסם (דמו)'); },
+      storyOpen: !!so, story, closeStory: () => set({ story: -1 }),
+      nextStory: () => set({ story: s.story + 1 < storyList.length ? s.story + 1 : -1 }),
+      hasToast: !!s.toast, toast: s.toast,
+      creators: ['dana', 'yossi', 'rachel', 'michal', 'amit'].map((c) => ({ name: C[c].name, init: C[c].init, avatar: avatar(c, 40), follow: toggleFollow(c), followStyle: followBtn(c), followLabel: s.follow[c] ? 'נעקב' : 'עקוב', count: R.filter((r) => r.c === c).length + ' מתכונים' }))
+    };
+  }
+  dishLabel(d) { return { 'סלט': 'סלטים', 'עיקרית': 'עיקריות', 'קינוח': 'קינוחים' }[d] || d; }
+}
+</script>
+</body>
+</html>
