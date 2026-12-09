@@ -31,6 +31,11 @@
 
 הקבצים בנויים לעורך הקנבס של Claude ואינם נפתחים כדף עצמאי בדפדפן; הם כאן כמקור עיצוב והתנהגות למימוש ה-MVP.
 
+## קישורים
+
+- [מסמך האיפיון](https://claude.ai/artifact/NNvDKKWDaR6jupEW58p4Nc) (פרטי, נפתח רק לבעלים)
+- [האב-טיפוס הלחיץ](https://claude.ai/artifact/UUrAC8MU7tpgcg7RrP6gBV) (פרטי, נפתח רק לבעלים)
+
 ## סטאק מוצע
 
 - Next.js (frontend + API)
