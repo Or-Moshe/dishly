@@ -1,0 +1,38 @@
+.label {
+  font-size: 13px;
+  color: #555;
+  display: block;
+  margin-bottom: 6px;
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--brand);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: var(--surface);
+}
+.field:focus-within {
+  border-color: var(--brand);
+}
+.icon {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+  padding: 12px 0;
+  background: transparent;
+  text-align: right;
+}
+@media (min-width: 900px) {
+  .field {
+    border-color: #d4d4d4;
+    padding: 0 14px;
+  }
+}

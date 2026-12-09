@@ -1,0 +1,89 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  flex: 0 0 var(--sidebar-w);
+  background: var(--surface);
+  border-left: 1px solid #ececec;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--brand);
+  padding: 0 14px 22px;
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.item {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  min-height: 48px;
+  font-size: 16px;
+  text-align: right;
+  background: none;
+  color: var(--ink);
+  text-decoration: none;
+}
+.item:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.active {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-weight: 500;
+}
+.upload {
+  margin-top: 18px;
+  min-height: 50px;
+  border-radius: 14px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.upload:hover {
+  color: #fff;
+  background: var(--brand-strong);
+}
+.spacer {
+  flex: 1;
+}
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.profileAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}

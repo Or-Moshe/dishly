@@ -1,0 +1,41 @@
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* room for the fixed bottom nav */
+  padding-bottom: 72px;
+}
+.main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .shell {
+    flex-direction: row;
+  }
+  .content {
+    gap: 32px;
+    padding: 24px 32px;
+  }
+  .main {
+    flex: 0 1 680px;
+  }
+  /* The recipe page lays out its own two columns. */
+  .main:has([data-wide]) {
+    flex-basis: 1052px;
+  }
+}

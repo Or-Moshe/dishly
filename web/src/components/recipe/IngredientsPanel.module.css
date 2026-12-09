@@ -1,0 +1,44 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.heading {
+  font-size: 18px;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #f0f0f0;
+  background: none;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: right;
+  font-size: 15px;
+}
+.box {
+  flex: 0 0 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid #9ca3af;
+  background: var(--surface);
+}
+.boxOn {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+.qty {
+  font-weight: 500;
+}
+.done {
+  text-decoration: line-through;
+  color: #6b7280;
+}

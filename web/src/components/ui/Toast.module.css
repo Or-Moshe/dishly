@@ -1,0 +1,30 @@
+.toast {
+  position: fixed;
+  z-index: 100;
+  top: 70px;
+  left: 16px;
+  right: 16px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.visible {
+  opacity: 1;
+}
+@media (min-width: 900px) {
+  .toast {
+    top: auto;
+    bottom: 32px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+}

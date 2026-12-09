@@ -1,0 +1,100 @@
+:root {
+  --brand: #c2410c;
+  --brand-strong: #9a3412;
+  --brand-soft: #fff1ea;
+  --brand-bright: #ea580c;
+  --ink: #1f2328;
+  --text-2: #444444;
+  --muted: #595959;
+  --line: #eeeeee;
+  --line-strong: #dddddd;
+  --surface: #ffffff;
+  --surface-2: #f7f7f8;
+  --chip-bg: #f3f4f6;
+  --page: #ffffff;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --font: var(--font-rubik), Rubik, Heebo, Arial, sans-serif;
+  --sidebar-w: 248px;
+  --rail-w: 340px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --page: #fafafa;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--brand);
+}
+
+a:hover {
+  color: var(--brand-strong);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Shown only below / above the desktop breakpoint. */
+@media (min-width: 900px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 899px) {
+  .desktop-only {
+    display: none !important;
+  }
+}

@@ -1,0 +1,36 @@
+.row {
+  display: flex;
+  gap: 8px;
+}
+.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+.save,
+.cook {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.save {
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+}
+.saved {
+  background: var(--ink);
+  color: #fff;
+}
+.cook {
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 500;
+}
+.stacked .save,
+.stacked .cook {
+  min-height: 48px;
+}

@@ -1,0 +1,41 @@
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+.main {
+  flex: 1;
+  min-width: 0;
+}
+.hero {
+  height: 280px;
+}
+.body {
+  padding: 16px;
+}
+.mobileIngredients {
+  margin-top: 20px;
+}
+.side {
+  position: sticky;
+  top: 100px;
+  flex: 0 0 var(--rail-w);
+  background: var(--surface);
+  border: 1px solid #ececec;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+@media (min-width: 900px) {
+  .main {
+    background: var(--surface);
+    border: 1px solid #ececec;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .hero {
+    height: 360px;
+  }
+  .body {
+    padding: 22px 24px;
+  }
+}

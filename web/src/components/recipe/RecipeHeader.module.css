@@ -1,0 +1,46 @@
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.desc {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.creatorRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.creator {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+}
+.share {
+  border: 1px solid #cccccc;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 6px 14px;
+  font-size: 13px;
+  min-height: 36px;
+}
+@media (min-width: 900px) {
+  .title {
+    font-size: 30px;
+  }
+  .desc {
+    font-size: 16px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .creatorRow {
+    margin-bottom: 16px;
+  }
+  .creator {
+    font-size: 16px;
+  }
+}

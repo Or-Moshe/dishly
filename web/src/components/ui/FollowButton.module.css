@@ -1,0 +1,17 @@
+.btn {
+  border-radius: 16px;
+  padding: 6px 14px;
+  font-size: 13px;
+  min-height: 36px;
+  flex-shrink: 0;
+}
+.follow {
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+}
+.following {
+  border: 1px solid #cccccc;
+  background: var(--surface);
+  color: var(--ink);
+}

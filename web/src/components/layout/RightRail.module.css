@@ -1,0 +1,18 @@
+.rail {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .rail {
+    position: sticky;
+    top: 100px;
+    flex: 0 0 var(--rail-w);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 0 6px;
+}

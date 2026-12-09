@@ -1,0 +1,36 @@
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.btn {
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 6px;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.btn:hover {
+  color: var(--ink);
+}
+.liked {
+  color: #dc2626;
+}
+.spacer {
+  flex: 1;
+}
+@media (min-width: 900px) {
+  .actions {
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .spacer {
+    display: none;
+  }
+}

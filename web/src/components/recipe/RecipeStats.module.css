@@ -1,0 +1,33 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.cell {
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  text-align: center;
+}
+.label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.value {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+@media (min-width: 900px) {
+  .grid {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .cell {
+    padding: 12px;
+  }
+  .value {
+    font-size: 15px;
+  }
+}
