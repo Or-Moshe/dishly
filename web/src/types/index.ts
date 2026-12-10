@@ -31,6 +31,7 @@ export interface Recipe {
   mediaLength: string;
   likes: number;
   cookedCount: number;
+  commentsCount: number;
   /** Placeholder color for the media until real photos/videos exist. */
   color: string;
   ago: string;
@@ -40,6 +41,9 @@ export interface Recipe {
   /** Demo content is removed before public launch. */
   isDemo: boolean;
 }
+
+/** Demo recipes in src/data: the comment count comes from the shared demo comments. */
+export type DemoRecipe = Omit<Recipe, 'commentsCount'>;
 
 export interface Story {
   id: string;
@@ -57,11 +61,13 @@ export interface Category {
 }
 
 export interface Comment {
+  id?: string;
   author: string;
   text: string;
 }
 
 export interface CookedItEntry {
+  id?: string;
   author: string;
   rating: number;
   note: string;
@@ -74,4 +80,24 @@ export interface MyContentItem {
   title: string;
   meta: string;
   color: string;
+}
+
+/** Everything the feed, search and saved pages need, loaded once per request. */
+export interface Catalog {
+  source: 'supabase' | 'demo';
+  recipes: Recipe[];
+  creators: Creator[];
+  stories: Story[];
+  categories: Category[];
+  /** Starting state for the in-memory saves/follows until sign-in is added. */
+  initialSaved: string[];
+  initialFollowing: string[];
+}
+
+/** One recipe page: the recipe, its creator and its community responses. */
+export interface RecipePageData {
+  recipe: Recipe;
+  creator: Creator;
+  comments: Comment[];
+  cookedIt: CookedItEntry[];
 }

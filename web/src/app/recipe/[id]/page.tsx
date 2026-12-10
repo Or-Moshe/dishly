@@ -1,24 +1,23 @@
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getRecipe, recipes } from '@/data/recipes';
+import { getRecipePage } from '@/lib/db/recipes';
 import { RecipeView } from '@/components/recipe/RecipeView';
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
-export function generateStaticParams() {
-  return recipes.map((r) => ({ id: r.id }));
-}
+const loadRecipe = cache(getRecipePage);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const recipe = getRecipe((await params).id);
-  return { title: recipe ? `${recipe.title} · Dishly` : 'Dishly' };
+  const data = await loadRecipe((await params).id);
+  return { title: data ? `${data.recipe.title} · Dishly` : 'Dishly' };
 }
 
 export default async function RecipePage({ params }: Props) {
-  const recipe = getRecipe((await params).id);
-  if (!recipe) notFound();
+  const data = await loadRecipe((await params).id);
+  if (!data) notFound();
   // key resets servings/checked state when moving between recipes
-  return <RecipeView key={recipe.id} recipe={recipe} />;
+  return <RecipeView key={data.recipe.id} {...data} />;
 }

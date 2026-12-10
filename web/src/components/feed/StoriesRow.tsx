@@ -1,7 +1,7 @@
 'use client';
 
 import type { Story } from '@/types';
-import { getCreator } from '@/data/creators';
+import { useCatalog } from '@/state/CatalogProvider';
 import { useAppState } from '@/state/AppStateProvider';
 import { Avatar } from '@/components/ui/Avatar';
 import styles from './StoriesRow.module.css';
@@ -13,6 +13,7 @@ interface Props {
 
 export function StoriesRow({ stories, onOpen }: Props) {
   const { following } = useAppState();
+  const { getCreator } = useCatalog();
   return (
     <div className={styles.row} role="list" aria-label="סטוריז">
       {stories.map((story, i) => {

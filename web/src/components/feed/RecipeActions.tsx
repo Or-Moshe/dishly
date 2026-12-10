@@ -4,7 +4,6 @@ import Link from 'next/link';
 import type { Recipe } from '@/types';
 import { useAppState } from '@/state/AppStateProvider';
 import { useToast } from '@/state/ToastProvider';
-import { demoComments } from '@/data/community';
 import { BookmarkIcon, CommentIcon, HeartIcon, ShareIcon } from '@/components/ui/icons';
 import styles from './RecipeActions.module.css';
 
@@ -13,7 +12,7 @@ export function RecipeActions({ recipe }: { recipe: Recipe }) {
   const { liked, saved, userComments, toggleLike, toggleSave } = useAppState();
   const toast = useToast();
   const isLiked = !!liked[recipe.id];
-  const commentCount = demoComments.length + (userComments[recipe.id]?.length ?? 0);
+  const commentCount = recipe.commentsCount + (userComments[recipe.id]?.length ?? 0);
 
   return (
     <div className={styles.actions}>

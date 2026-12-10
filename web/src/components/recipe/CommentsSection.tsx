@@ -1,14 +1,14 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { demoComments } from '@/data/community';
+import type { Comment } from '@/types';
 import { useAppState } from '@/state/AppStateProvider';
 import styles from './CommentsSection.module.css';
 
-export function CommentsSection({ recipeId }: { recipeId: string }) {
+export function CommentsSection({ recipeId, initialComments }: { recipeId: string; initialComments: Comment[] }) {
   const { userComments, addComment } = useAppState();
   const [draft, setDraft] = useState('');
-  const comments = [...demoComments, ...(userComments[recipeId] ?? [])];
+  const comments = [...initialComments, ...(userComments[recipeId] ?? [])];
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -23,7 +23,7 @@ export function CommentsSection({ recipeId }: { recipeId: string }) {
       <h2 className={styles.heading}>תגובות</h2>
       <ul className={styles.list}>
         {comments.map((c, i) => (
-          <li key={i} className={styles.comment}>
+          <li key={c.id ?? i} className={styles.comment}>
             <span className={styles.initial} aria-hidden="true">{c.author.slice(0, 1)}</span>
             <div>
               <div className={styles.author}>{c.author}</div>

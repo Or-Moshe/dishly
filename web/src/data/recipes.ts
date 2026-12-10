@@ -1,9 +1,9 @@
-import type { Ingredient, Recipe } from '@/types';
+import type { DemoRecipe, Ingredient } from '@/types';
 
 const ing = (list: [number, string, string][]): Ingredient[] =>
   list.map(([qty, unit, name]) => ({ qty, unit, name }));
 
-export const recipes: Recipe[] = [
+export const recipes: DemoRecipe[] = [
   {
     id: 'r1', creatorId: 'dana', title: 'סלט מטבוחה חריף',
     description: 'מטבוחה מרוקאית שמתבשלת לאט, עם פלפלים קלויים והרבה שום.',
@@ -86,6 +86,6 @@ export const recipes: Recipe[] = [
   },
 ];
 
-export function getRecipe(id: string): Recipe | undefined {
+export function getRecipe(id: string): DemoRecipe | undefined {
   return recipes.find((r) => r.id === id);
 }

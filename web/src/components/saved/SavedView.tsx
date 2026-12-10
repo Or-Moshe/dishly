@@ -1,6 +1,6 @@
 'use client';
 
-import { recipes } from '@/data/recipes';
+import { useCatalog } from '@/state/CatalogProvider';
 import { dishGroupLabel, dishOrder } from '@/data/categories';
 import { myCollections } from '@/data/myContent';
 import { useAppState } from '@/state/AppStateProvider';
@@ -10,6 +10,7 @@ import styles from './SavedView.module.css';
 /** Saved recipes grouped by dish type, plus personal collections. */
 export function SavedView() {
   const { saved } = useAppState();
+  const { recipes } = useCatalog();
   const savedRecipes = recipes.filter((r) => saved[r.id]);
   const groups = dishOrder
     .map((dish) => ({ dish, items: savedRecipes.filter((r) => r.dish === dish) }))

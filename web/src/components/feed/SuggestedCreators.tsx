@@ -1,10 +1,12 @@
-import { creators } from '@/data/creators';
-import { recipes } from '@/data/recipes';
+'use client';
+
+import { useCatalog } from '@/state/CatalogProvider';
 import { Avatar } from '@/components/ui/Avatar';
 import { FollowButton } from '@/components/ui/FollowButton';
 import styles from './SuggestedCreators.module.css';
 
 export function SuggestedCreators() {
+  const { creators, recipes } = useCatalog();
   return (
     <section className={styles.box}>
       <h2 className={styles.heading}>יוצרים מומלצים</h2>

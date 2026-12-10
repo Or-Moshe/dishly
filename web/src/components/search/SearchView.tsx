@@ -1,19 +1,31 @@
 'use client';
 
 import Link from 'next/link';
-import { recipes } from '@/data/recipes';
-import { getCreator } from '@/data/creators';
+import { useCatalog } from '@/state/CatalogProvider';
 import { filterLabel, searchRecipes, searchSuggestions } from '@/lib/search';
 import { RecipeTile } from '@/components/ui/RecipeTile';
 import { SearchInput } from './SearchInput';
 import { useSearchQuery } from './useSearchQuery';
 import styles from './SearchView.module.css';
 
+interface Props {
+  /** Results from Postgres for serverQuery, best first. Null when searching the demo data in the browser. */
+  serverResultIds: string[] | null;
+  serverQuery: string;
+}
+
 /** Free-text search: detected filters, suggestions and results. */
-export function SearchView() {
+export function SearchView({ serverResultIds, serverQuery }: Props) {
   const [query, setQuery] = useSearchQuery();
+  const { recipes, getRecipe, getCreator } = useCatalog();
   const hasQuery = query.trim().length > 0;
-  const { filters, results } = searchRecipes(recipes, query);
+  const local = searchRecipes(recipes, query);
+  const filters = local.filters;
+  // While the server catches up with what was just typed, show local results.
+  const results =
+    serverResultIds && serverQuery === query
+      ? serverResultIds.map(getRecipe).filter((r) => r !== undefined)
+      : local.results;
 
   return (
     <div className={styles.page}>
