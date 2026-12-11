@@ -1,6 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import type { Recipe } from '@/types';
-import { getCreator } from '@/data/creators';
+import { useCatalog } from '@/state/CatalogProvider';
 import { Avatar } from '@/components/ui/Avatar';
 import { FollowButton } from '@/components/ui/FollowButton';
 import { KashrutBadge, Tag } from '@/components/ui/KashrutBadge';
@@ -10,7 +12,7 @@ import styles from './RecipeCard.module.css';
 
 /** A recipe post in the home feed. */
 export function RecipeCard({ recipe }: { recipe: Recipe }) {
-  const creator = getCreator(recipe.creatorId);
+  const creator = useCatalog().getCreator(recipe.creatorId);
   const href = `/recipe/${recipe.id}`;
   return (
     <article className={styles.card}>

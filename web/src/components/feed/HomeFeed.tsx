@@ -1,11 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { recipes } from '@/data/recipes';
-import { stories } from '@/data/stories';
-import { categories } from '@/data/categories';
 import { matchesCategory } from '@/lib/filters';
 import { useAppState } from '@/state/AppStateProvider';
+import { useCatalog } from '@/state/CatalogProvider';
 import { StoryViewer } from '@/components/story/StoryViewer';
 import { StoriesRow } from './StoriesRow';
 import { CategoryChips } from './CategoryChips';
@@ -16,6 +14,7 @@ import styles from './HomeFeed.module.css';
 /** Home screen: stories row, category filter, "for you / following" tabs and the vertical feed. */
 export function HomeFeed() {
   const { following } = useAppState();
+  const { recipes, stories, categories } = useCatalog();
   const [categoryId, setCategoryId] = useState('all');
   const [mode, setMode] = useState<FeedMode>('foryou');
   const [openStory, setOpenStory] = useState<number | null>(null);

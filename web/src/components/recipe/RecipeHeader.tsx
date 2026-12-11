@@ -1,14 +1,12 @@
 'use client';
 
-import type { Recipe } from '@/types';
-import { getCreator } from '@/data/creators';
+import type { Creator, Recipe } from '@/types';
 import { useToast } from '@/state/ToastProvider';
 import { Avatar } from '@/components/ui/Avatar';
 import { FollowButton } from '@/components/ui/FollowButton';
 import styles from './RecipeHeader.module.css';
 
-export function RecipeHeader({ recipe }: { recipe: Recipe }) {
-  const creator = getCreator(recipe.creatorId);
+export function RecipeHeader({ recipe, creator }: { recipe: Recipe; creator: Creator }) {
   const toast = useToast();
   return (
     <header>

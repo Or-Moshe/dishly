@@ -1,11 +1,11 @@
 'use client';
 
-import { demoCookedIt } from '@/data/community';
+import type { CookedItEntry } from '@/types';
 import { useToast } from '@/state/ToastProvider';
 import styles from './CookedItSection.module.css';
 
 /** "I cooked it" responses: photo of the result, rating and a short note. */
-export function CookedItSection({ count }: { count: number }) {
+export function CookedItSection({ count, entries }: { count: number; entries: CookedItEntry[] }) {
   const toast = useToast();
   return (
     <section>
@@ -16,8 +16,8 @@ export function CookedItSection({ count }: { count: number }) {
         </button>
       </div>
       <div className={styles.grid}>
-        {demoCookedIt.map((k) => (
-          <div key={k.author} className={styles.entry}>
+        {entries.map((k) => (
+          <div key={k.id ?? k.author} className={styles.entry}>
             <div className={styles.photo} style={{ background: k.color }} />
             <div className={styles.name}>
               {k.author} · {k.rating}/5

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect } from 'react';
 import type { Story } from '@/types';
-import { getCreator } from '@/data/creators';
+import { useCatalog } from '@/state/CatalogProvider';
 import { CloseIcon } from '@/components/ui/icons';
 import styles from './StoryViewer.module.css';
 
@@ -16,6 +16,7 @@ interface Props {
 
 /** Full-screen story on mobile, centered phone-sized card on desktop. */
 export function StoryViewer({ stories, index, onChange, onClose }: Props) {
+  const { getCreator } = useCatalog();
   const story = stories[index];
   const creator = getCreator(story.creatorId);
   const next = () => (index + 1 < stories.length ? onChange(index + 1) : onClose());

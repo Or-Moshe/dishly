@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { Recipe } from '@/types';
+import type { RecipePageData } from '@/types';
 import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder';
 import { RecipeHeader } from './RecipeHeader';
 import { RecipeStats } from './RecipeStats';
@@ -17,7 +17,7 @@ import styles from './RecipeView.module.css';
  * Full recipe page. Mobile: one column with ingredients above the steps.
  * Desktop: content card + sticky ingredients panel on the side.
  */
-export function RecipeView({ recipe }: { recipe: Recipe }) {
+export function RecipeView({ recipe, creator, comments, cookedIt }: RecipePageData) {
   const [servings, setServings] = useState(recipe.baseServings);
   const [checked, setChecked] = useState<Record<number, boolean>>({});
   const [cooking, setCooking] = useState(false);
@@ -37,15 +37,15 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
       <article className={styles.main}>
         <MediaPlaceholder className={styles.hero} color={recipe.color} video={recipe.video} />
         <div className={styles.body}>
-          <RecipeHeader recipe={recipe} />
+          <RecipeHeader recipe={recipe} creator={creator} />
           <RecipeStats recipe={recipe} />
           <div className="mobile-only">
             <RecipeButtons recipeId={recipe.id} onCook={() => setCooking(true)} />
             <section className={styles.mobileIngredients}>{ingredients}</section>
           </div>
           <StepsList steps={recipe.steps} />
-          <CookedItSection count={recipe.cookedCount} />
-          <CommentsSection recipeId={recipe.id} />
+          <CookedItSection count={recipe.cookedCount} entries={cookedIt} />
+          <CommentsSection recipeId={recipe.id} initialComments={comments} />
         </div>
       </article>
 

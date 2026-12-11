@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { Rubik } from 'next/font/google';
 import { ToastProvider } from '@/state/ToastProvider';
 import { AppStateProvider } from '@/state/AppStateProvider';
+import { CatalogProvider } from '@/state/CatalogProvider';
+import { getCatalog } from '@/lib/db/catalog';
 import { AppShell } from '@/components/layout/AppShell';
 import './globals.css';
 
@@ -19,14 +21,17 @@ export const viewport: Viewport = {
   themeColor: '#C2410C',
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const catalog = await getCatalog();
   return (
     <html lang="he" dir="rtl" className={rubik.variable}>
       <body>
         <ToastProvider>
-          <AppStateProvider>
-            <AppShell>{children}</AppShell>
-          </AppStateProvider>
+          <CatalogProvider catalog={catalog}>
+            <AppStateProvider>
+              <AppShell>{children}</AppShell>
+            </AppStateProvider>
+          </CatalogProvider>
         </ToastProvider>
       </body>
     </html>

@@ -2,9 +2,9 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import type { Comment } from '@/types';
-import { getRecipe } from '@/data/recipes';
 import { dishGroupLabel } from '@/data/categories';
 import { useToast } from './ToastProvider';
+import { useCatalog } from './CatalogProvider';
 
 type Flags = Record<string, boolean>;
 
@@ -21,15 +21,18 @@ interface AppState {
 
 const AppStateContext = createContext<AppState | null>(null);
 
+const toFlags = (ids: string[]): Flags => Object.fromEntries(ids.map((id) => [id, true]));
+
 /**
  * Client-side user state (saves, likes, follows, comments).
- * Lives in memory for the demo; will be backed by Supabase in the MVP.
+ * Lives in memory for now; moves to Supabase (likes, saves, follows, comments tables) once sign-in is added.
  */
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const toast = useToast();
-  const [saved, setSaved] = useState<Flags>({ r1: true, r3: true, r4: true });
+  const { getRecipe, initialSaved, initialFollowing } = useCatalog();
+  const [saved, setSaved] = useState<Flags>(() => toFlags(initialSaved));
   const [liked, setLiked] = useState<Flags>({});
-  const [following, setFollowing] = useState<Flags>({ dana: true, rachel: true });
+  const [following, setFollowing] = useState<Flags>(() => toFlags(initialFollowing));
   const [userComments, setUserComments] = useState<Record<string, Comment[]>>({});
 
   const value = useMemo<AppState>(
@@ -49,7 +52,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       addComment: (id, text) =>
         setUserComments({ ...userComments, [id]: [...(userComments[id] ?? []), { author: 'אני', text }] }),
     }),
-    [saved, liked, following, userComments, toast],
+    [saved, liked, following, userComments, toast, getRecipe],
   );
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;

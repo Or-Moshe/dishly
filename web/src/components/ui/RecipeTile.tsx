@@ -1,11 +1,13 @@
+'use client';
+
 import Link from 'next/link';
 import type { Recipe } from '@/types';
-import { getCreator } from '@/data/creators';
+import { useCatalog } from '@/state/CatalogProvider';
 import styles from './RecipeTile.module.css';
 
 /** Compact recipe card for grids (saved page, desktop search results). */
 export function RecipeTile({ recipe, showMeta = false }: { recipe: Recipe; showMeta?: boolean }) {
-  const creator = getCreator(recipe.creatorId);
+  const creator = useCatalog().getCreator(recipe.creatorId);
   return (
     <Link href={`/recipe/${recipe.id}`} className={styles.tile}>
       <span className={styles.image} style={{ background: recipe.color }} />
